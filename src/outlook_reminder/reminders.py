@@ -210,9 +210,9 @@ class ReminderBoard:
         return [c for c in SNOOZE_CHOICES if all(c.until(now, start) > now for start in starts)]
 
     def default_snooze(self, keys: list[str]) -> SnoozeChoice:
-        """'5 minutes before start' until the Meeting starts (or 0 minutes when that is past), then 5 minutes."""
+        """'5 minutes before start' until the Meeting starts (or 1, then 0 minutes when that is past), then 5 minutes."""
         offered = self.snooze_choices(keys)
-        for label in ("5 minutes before start", "0 minutes before start"):
+        for label in ("5 minutes before start", "1 minute before start", "0 minutes before start"):
             if choice(label) in offered:
                 return choice(label)
         return choice("5 minutes")

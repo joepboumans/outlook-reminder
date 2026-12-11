@@ -32,7 +32,7 @@ Agreed in the design session of 2026-10-27. Terms are defined in [CONTEXT.md](..
 - One small window listing every due reminder, like Outlook's Reminders window
 - Per reminder: Dismiss, Snooze (with a choice), and Join when there is a Teams link
 - Dismiss all, plus a snooze that applies to all selected reminders
-- Snooze choices copy Outlook: 5, 10, 15, 30 minutes, 1–4 hours, "5 minutes before start", "0 minutes before start". The default is "5 minutes before start" until the meeting starts, then 5 minutes
+- Snooze choices copy Outlook: 5, 10, 15, 30 minutes, 1–4 hours, "5 minutes before start", "1 minute before start", "0 minutes before start". The default is "5 minutes before start", then "1 minute before start", then "0 minutes before start" until the meeting starts, then 5 minutes
 - Overdue reminders (missed while asleep or off) are shown once the app can show them, if the meeting has not ended
 - Snooze and dismiss state survives app restarts
 - The window is not forced on top ([ADR 0002](adr/0002-no-forced-always-on-top-on-wayland.md))

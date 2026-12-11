@@ -20,6 +20,7 @@ class SnoozeChoice:
 
 SNOOZE_CHOICES: tuple[SnoozeChoice, ...] = (
     SnoozeChoice("5 minutes before start", timedelta(minutes=5), before_start=True),
+    SnoozeChoice("1 minute before start", timedelta(minutes=1), before_start=True),
     SnoozeChoice("0 minutes before start", timedelta(0), before_start=True),
     SnoozeChoice("5 minutes", timedelta(minutes=5)),
     SnoozeChoice("10 minutes", timedelta(minutes=10)),

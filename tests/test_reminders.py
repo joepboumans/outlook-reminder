@@ -171,7 +171,7 @@ def test_all_choices_are_offered_well_before_start():
     board, _, _ = board_at(T0 - timedelta(minutes=15), meeting())
     board.tick()
     assert labels(board.snooze_choices(["m1"])) == [
-        "5 minutes before start", "0 minutes before start",
+        "5 minutes before start", "1 minute before start", "0 minutes before start",
         "5 minutes", "10 minutes", "15 minutes", "30 minutes",
         "1 hour", "2 hours", "3 hours", "4 hours",
     ]
@@ -181,6 +181,7 @@ def test_choices_that_would_land_in_the_past_are_not_offered():
     board, _, _ = board_at(T0 - timedelta(minutes=3), meeting())
     board.tick()
     assert "5 minutes before start" not in labels(board.snooze_choices(["m1"]))
+    assert "1 minute before start" in labels(board.snooze_choices(["m1"]))
     assert "0 minutes before start" in labels(board.snooze_choices(["m1"]))
 
     board, _, _ = board_at(T0 + timedelta(minutes=1), meeting())
@@ -195,7 +196,8 @@ def test_default_snooze_is_5_minutes_before_start_until_the_meeting_starts_then_
         return board.default_snooze(["m1"]).label
 
     assert default_at(T0 - timedelta(minutes=15)) == "5 minutes before start"
-    assert default_at(T0 - timedelta(minutes=3)) == "0 minutes before start"
+    assert default_at(T0 - timedelta(minutes=3)) == "1 minute before start"
+    assert default_at(T0 - timedelta(seconds=30)) == "0 minutes before start"
     assert default_at(T0) == "5 minutes"
     assert default_at(T0 + timedelta(minutes=10)) == "5 minutes"
 
@@ -203,8 +205,8 @@ def test_default_snooze_is_5_minutes_before_start_until_the_meeting_starts_then_
 def test_choices_for_several_reminders_are_those_that_suit_all_of_them():
     board, _, _ = board_at(T0 - timedelta(minutes=4), meeting("soon"), meeting("later", start=T0 + timedelta(minutes=10)))
     board.tick()
-    assert labels(board.snooze_choices(["soon", "later"]))[0] == "0 minutes before start"
-    assert board.default_snooze(["soon", "later"]).label == "0 minutes before start"
+    assert labels(board.snooze_choices(["soon", "later"]))[0] == "1 minute before start"
+    assert board.default_snooze(["soon", "later"]).label == "1 minute before start"
 
 
 def test_snooze_all_selected_and_dismiss_all():
